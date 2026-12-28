@@ -34,7 +34,7 @@
   "inLanguage": "fr",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": 0, "priceCurrency": "EUR" },
-  "softwareVersion": "2027.1.0",
+  "softwareVersion": "2027.1.1",
   "downloadUrl": "https://epitrec.github.io/#telecharger"
 }
 </script>
@@ -327,7 +327,7 @@
           </a>
           <a class="btn btn-ghost" href="#fonctions">Découvrir les fonctions</a>
         </div>
-        <p class="cta-note" id="hero-dl-note">Version 2027.1.0 (règlement TREC 2027) — gratuit, sans compte ni inscription.</p>
+        <p class="cta-note" id="hero-dl-note">Version 2027.1.1 (règlement TREC 2027) — gratuit, sans compte ni inscription.</p>
       </div>
 
       <div class="window hero-shot">
@@ -509,7 +509,10 @@
 
   <!-- ============ TÉLÉCHARGEMENT ============ -->
   <!-- Les liens « releases/latest/download/<fichier> » pointent toujours vers la dernière version publiée :
-       il suffit que chaque Release contienne des fichiers portant exactement ces noms. -->
+       il suffit que chaque Release contienne des fichiers portant exactement ces noms.
+       PROVISOIRE (28/12/2026) : la 2027.1.1 est sortie sans les archives Mac. La carte Mac pointe donc vers la 2027.1.0.
+       Une fois les archives Mac ajoutées à la Release : remettre « latest/download » dans ses deux liens, enlever sa note
+       et la ligne « PROVISOIRE » du script d'accueil. -->
   <section id="telecharger" class="download more" aria-labelledby="dl-title">
     <div class="wrap">
       <div class="section-head center">
@@ -518,7 +521,7 @@
         <p class="lead">Aucune installation de .NET ni de base de données&nbsp;: décompressez, lancez, c’est tout. Il vous faut simplement un ordinateur sous Windows, macOS ou Linux.</p>
         <!-- Le numéro de version commence par le millésime du règlement embarqué : 2027.x = règlement TREC 2027. -->
         <p class="dl-millesime">
-          <span class="pill"><span class="dot"></span>Version&nbsp;<strong>2027.1.0</strong>&nbsp;· règlement TREC&nbsp;<strong>2027</strong></span>
+          <span class="pill"><span class="dot"></span>Version&nbsp;<strong>2027.1.1</strong>&nbsp;· règlement TREC&nbsp;<strong>2027</strong></span>
           <span>en vigueur depuis le 1<sup>er</sup>&nbsp;septembre&nbsp;2026</span>
         </p>
       </div>
@@ -559,11 +562,12 @@
             <div><h3>Mac</h3><small>macOS 15 Sequoia ou plus récent</small></div>
           </header>
           <div class="dl-choix">
-            <a class="btn btn-primary" href="https://github.com/epitrec/epitrec.github.io/releases/latest/download/Epitrec-macos-arm64.zip">
+            <p>Version Mac actuelle&nbsp;: <strong>2027.1.0</strong>, au règlement 2027. La 2027.1.1, corrective, est prévue en janvier.</p>
+            <a class="btn btn-primary" href="https://github.com/epitrec/epitrec.github.io/releases/download/v2027.1.0/Epitrec-macos-arm64.zip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
               Mac Apple Silicon
             </a>
-            <a class="btn btn-ghost" href="https://github.com/epitrec/epitrec.github.io/releases/latest/download/Epitrec-macos-x64.zip">
+            <a class="btn btn-ghost" href="https://github.com/epitrec/epitrec.github.io/releases/download/v2027.1.0/Epitrec-macos-x64.zip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
               Mac Intel
             </a>
@@ -611,7 +615,7 @@
         </details>
         <details>
           <summary>Que se passe-t-il quand le règlement change&nbsp;?</summary>
-          <p>Les barèmes officiels sont livrés dans un référentiel réglementaire, et le numéro de version d’Epitrec commence par son millésime&nbsp;: la version 2027.1.0 applique le règlement TREC 2027, en vigueur depuis le 1<sup>er</sup>&nbsp;septembre 2026. À la création d’un concours, ce référentiel est figé dans son fichier&nbsp;: un concours passé calcule toujours avec les règles de sa saison. Chaque nouveau règlement arrive avec une nouvelle version (2028.1.0 pour le règlement 2028)&nbsp;; si vous ouvrez un concours de la nouvelle saison créé avec l’ancien référentiel, Epitrec vous propose de le mettre à jour.</p>
+          <p>Les barèmes officiels sont livrés dans un référentiel réglementaire, et le numéro de version d’Epitrec commence par son millésime&nbsp;: la version 2027.1.1 applique le règlement TREC 2027, en vigueur depuis le 1<sup>er</sup>&nbsp;septembre 2026. À la création d’un concours, ce référentiel est figé dans son fichier&nbsp;: un concours passé calcule toujours avec les règles de sa saison. Chaque nouveau règlement arrive avec une nouvelle version (2028.1.0 pour le règlement 2028)&nbsp;; si vous ouvrez un concours de la nouvelle saison créé avec l’ancien référentiel, Epitrec vous propose de le mettre à jour.</p>
         </details>
         <details>
           <summary>Une question, un problème ou une idée&nbsp;: où écrire&nbsp;?</summary>
@@ -689,6 +693,7 @@
       if (os === 'mac') {
         // Le navigateur ne distingue pas un Mac Apple Silicon d'un Mac Intel : le visiteur choisit dans la carte.
         link.href = '#dl-mac';
+        base = base.replace(/\d+\.\d+\.\d+/, '2027.1.0'); // PROVISOIRE : 2027.1.1 pas encore disponible sur Mac
         note.textContent = base + ' · Apple Silicon ou Intel, au choix ci-dessous';
       } else {
         link.href = card.querySelector('.btn').href;
